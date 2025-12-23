@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>For Arsha</title>
 
-    <!-- Cute fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
@@ -20,6 +19,27 @@
             --glass-border: rgba(255, 255, 255, 0.6);
             --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.12);
         }
+
+        /* --- UPDATED: Continuous Confetti Styles --- */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -20px;
+            z-index: 9999;
+            pointer-events: none;
+            border-radius: 50%;
+            /* Changed to 'infinite' so they keep moving */
+            animation: fall linear infinite; 
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        /* ---------------------------- */
 
         * {
             box-sizing: border-box;
@@ -278,8 +298,9 @@
         <div class="blob"></div>
     </div>
 
+    <div id="confetti-container"></div>
+
     <div class="container">
-        <!-- Screen 1 -->
         <div id="screen1" class="screen active">
             <img src="https://media.tenor.com/qeCBPb-oz5cAAAAm/bubu-crying-bubu-no-no.webp" alt="Sad Bubu" class="bubu-gif">
             <h1>Hey Arsha… I messed up.</h1>
@@ -287,7 +308,6 @@
             <button onclick="nextScreen(1)">Okay, show me</button>
         </div>
 
-        <!-- Screen 2 -->
         <div id="screen2" class="screen">
             <h2>You didn’t deserve silence.</h2>
             <div class="typewriter-container">
@@ -296,27 +316,19 @@
             <button id="btn-screen2" class="hidden" onclick="nextScreen(2)">See the full confession</button>
         </div>
 
-        <!-- Screen 3 -->
         <div id="screen3" class="screen">
             <h2>What really happened</h2>
             <p>I didn’t just “forget to reply”. I got overwhelmed and disappeared instead of being honest with you.</p>
             
             <div id="timeline-box" style="width: 100%; margin-bottom: 18px;">
-                <div class="timeline-card" id="card1">
-                    College work piled up. Deadlines, submissions, everything at once.
-                </div>
-                <div class="timeline-card" id="card2">
-                    At the same time, I was helping with my dad’s business. My brain was cooked.
-                </div>
-                <div class="timeline-card" id="card3">
-                    But even with all that, I should have taken 10 seconds to say “I’m drowning right now, please don’t think I’m ignoring you.” That part is on me.
-                </div>
+                <div class="timeline-card" id="card1">College work piled up. Deadlines, submissions, everything at once.</div>
+                <div class="timeline-card" id="card2">At the same time, I was helping with my dad’s business. My brain was cooked.</div>
+                <div class="timeline-card" id="card3">But even with all that, I should have taken 10 seconds to say “I’m drowning right now, please don’t think I’m ignoring you.” That part is on me.</div>
             </div>
 
             <button id="btn-screen3" class="hidden" onclick="nextScreen(3)">Continue</button>
         </div>
 
-        <!-- Screen 4 -->
         <div id="screen4" class="screen">
             <h2>Things I don’t want to lose</h2>
             <p>Even when I wasn’t texting, you were still in my head.</p>
@@ -332,7 +344,6 @@
             <button onclick="nextScreen(4)">What I’ll do differently</button>
         </div>
 
-        <!-- Screen 5 with styled answer text -->
         <div id="screen5" class="screen">
             <h2>I am genuinely sorry, Arsha.</h2>
             <p>It took me 3 hours to put this together, but I’ve been replaying this in my head for much longer.</p>
@@ -351,14 +362,11 @@
                 <button class="primary-soft" onclick="selectAnswer('idk')">I don’t know yet.</button>
             </div>
 
-            <div id="answer-text" class="hidden" style="margin-top: 12px;">
-                <!-- Filled by JS -->
-            </div>
+            <div id="answer-text" class="hidden" style="margin-top: 12px;"></div>
 
             <button class="secondary" onclick="nextScreen(5)">Go to the last part</button>
         </div>
 
-        <!-- Screen 6 -->
         <div id="screen6" class="screen">
             <h2>One last thing…</h2>
             <p>This took me 3 hours to code. But I’ve been thinking about you for way more than 48 hours.</p>
@@ -435,20 +443,11 @@
             box.classList.remove('hidden');
 
             if (type === 'yes') {
-                box.innerHTML = `
-                    <div class="answer-pill">
-                        <span>Thank you.</span> I’ll prove it with actions, not just this website.
-                    </div>`;
+                box.innerHTML = `<div class="answer-pill"><span>Thank you.</span> I’ll prove it with actions, not just this website.</div>`;
             } else if (type === 'maybe') {
-                box.innerHTML = `
-                    <div class="answer-pill">
-                        If you’re still mad, that’s fair. <span>I’ll keep showing up</span> until it actually feels safe again.
-                    </div>`;
+                box.innerHTML = `<div class="answer-pill">If you’re still mad, that’s fair. <span>I’ll keep showing up</span> until it actually feels safe again.</div>`;
             } else {
-                box.innerHTML = `
-                    <div class="answer-pill">
-                        If you’re not sure yet, that’s okay. <span>Take your time</span> — I just didn’t want to stay silent.
-                    </div>`;
+                box.innerHTML = `<div class="answer-pill">If you’re not sure yet, that’s okay. <span>Take your time</span> — I just didn’t want to stay silent.</div>`;
             }
         }
 
@@ -460,28 +459,45 @@
             triggerConfetti();
         }
 
+        /* --- UPDATED: CONTINUOUS SPAWNING LOGIC --- */
         function triggerConfetti() {
-            const colors = ['#ff5e89', '#ffcce0', '#ffffff'];
-            for (let i = 0; i < 40; i++) {
-                const conf = document.createElement('div');
-                conf.style.position = 'fixed';
-                conf.style.left = Math.random() * 100 + 'vw';
-                conf.style.top = '-10px';
-                conf.style.width = Math.random() * 8 + 4 + 'px';
-                conf.style.height = Math.random() * 8 + 4 + 'px';
-                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-                conf.style.transition = 'top 2.8s ease-out, transform 2.8s linear';
-                conf.style.borderRadius = '50%';
-                conf.style.zIndex = '999';
-                document.body.appendChild(conf);
+            const container = document.getElementById('confetti-container');
+            const colors = ['#ff5e89', '#ffcce0', '#e0ccff', '#ffffff'];
 
+            // Function to create a single particle
+            function spawn() {
+                const particle = document.createElement('div');
+                particle.classList.add('confetti');
+                
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.left = Math.random() * 100 + 'vw';
+                // Randomize size slightly for a better look
+                const size = (Math.random() * 8 + 4) + 'px';
+                particle.style.width = size;
+                particle.style.height = size;
+                
+                // Fall speed between 3 and 6 seconds
+                particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                
+                container.appendChild(particle);
+
+                // Remove from DOM once it reaches the bottom
                 setTimeout(() => {
-                    conf.style.top = '105vh';
-                    conf.style.transform = `rotate(${Math.random() * 360}deg)`;
-                }, 10);
-
-                setTimeout(() => conf.remove(), 3200);
+                    particle.remove();
+                }, 6000); 
             }
+
+            // Start by spawning 50 immediately for a "burst" effect
+            for(let i=0; i<50; i++) {
+                setTimeout(spawn, Math.random() * 1000);
+            }
+
+            // Then keep spawning 3 new ones every 200ms forever
+            setInterval(() => {
+                spawn();
+                spawn();
+                spawn();
+            }, 200);
         }
     </script>
 </body>
