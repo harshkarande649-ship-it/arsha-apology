@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Arsha</title>
+
+    <!-- Cute fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #ff5e89;
+            --primary-dark: #d63f68;
+            --text-main: #2d3436;
+            --text-light: #636e72;
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #fff0f5 0%, #e6f7ff 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .blobs {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.6;
+            animation: float 10s infinite ease-in-out alternate;
+        }
+        .blob:nth-child(1) { width: 350px; height: 350px; background: #ffcce0; top: -10%; left: -10%; }
+        .blob:nth-child(2) { width: 300px; height: 300px; background: #cceeff; bottom: -10%; right: -10%; animation-delay: -5s; }
+        .blob:nth-child(3) { width: 220px; height: 220px; background: #e0ccff; top: 40%; left: 40%; animation-duration: 15s; }
+
+        @keyframes float {
+            0%   { transform: translate(0, 0); }
+            100% { transform: translate(40px, 60px); }
+        }
+
+        .container {
+            width: 88%;
+            max-width: 400px;
+            min-height: 580px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            box-shadow: var(--shadow);
+            padding: 32px 24px;
+            text-align: center;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: all 0.5s ease;
+        }
+
+        .bubu-gif {
+            width: 160px;
+            height: auto;
+            border-radius: 18px;
+            margin-bottom: 20px;
+            display: block;
+            margin-inline: auto;
+        }
+
+        h1, h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--text-main);
+            margin-top: 0;
+            line-height: 1.2;
+        }
+
+        h1 { font-size: 2rem; font-weight: 700; margin-bottom: 14px; }
+        h2 { font-size: 1.6rem; font-weight: 600; margin-bottom: 18px; }
+        
+        p {
+            color: var(--text-light);
+            font-size: 1.02rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        button {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 999px;
+            font-size: 0.98rem;
+            font-weight: 500;
+            font-family: 'Outfit', sans-serif;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 94, 137, 0.25);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            letter-spacing: 0.4px;
+            width: 100%;
+            margin-top: auto;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(255, 94, 137, 0.35);
+            background: var(--primary-dark);
+        }
+
+        button.secondary {
+            background: transparent;
+            color: var(--text-light);
+            border: 1px solid #ddd;
+            box-shadow: none;
+            margin-top: 10px;
+        }
+
+        .screen {
+            display: none;
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            height: 100%;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .screen.active {
+            display: flex;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .typewriter-container {
+            text-align: left;
+            background: rgba(255,255,255,0.65);
+            padding: 18px 16px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            min-height: 140px;
+        }
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            background-color: var(--text-main);
+            animation: blink 1s infinite;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .timeline-card {
+            background: rgba(255, 255, 255, 0.85);
+            border-left: 3px solid #ddd;
+            padding: 12px 14px;
+            text-align: left;
+            margin-bottom: 10px;
+            border-radius: 0 10px 10px 0;
+            font-size: 0.9rem;
+            opacity: 0;
+            transform: translateX(-18px);
+            transition: all 0.5s ease;
+        }
+        .timeline-card.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .timeline-card.active {
+            border-left-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.04);
+        }
+
+        .floating-container {
+            position: relative;
+            height: 260px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .thought-bubble {
+            background: #ffffff;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin: 6px 0;
+            width: fit-content;
+            border: 1px solid rgba(255, 230, 240, 0.6);
+            animation: gentleFloat 3s infinite ease-in-out;
+        }
+        .thought-bubble:nth-child(1) { animation-delay: 0s; transform: translateX(-10px); }
+        .thought-bubble:nth-child(2) { animation-delay: 1.5s; transform: translateX(10px); }
+        .thought-bubble:nth-child(3) { animation-delay: 0.5s; transform: translateX(-5px); }
+        .thought-bubble:nth-child(4) { animation-delay: 2s; transform: translateX(5px); font-weight: 500; color: var(--primary); }
+
+        @keyframes gentleFloat {
+            0%,100% { transform: translateY(0); }
+            50%     { transform: translateY(-6px); }
+        }
+
+        .choice-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 4px;
+            width: 100%;
+        }
+
+        button.primary-soft {
+            background: #ffe6f0;
+            color: var(--primary-dark);
+            box-shadow: none;
+        }
+
+        button.primary-soft:hover {
+            background: #ffd1e4;
+        }
+
+        .answer-pill {
+            display: inline-block;
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: rgba(255, 94, 137, 0.08);
+            color: var(--text-main);
+            font-size: 0.9rem;
+            line-height: 1.4;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            border: 1px solid rgba(255, 94, 137, 0.25);
+            max-width: 100%;
+        }
+
+        .answer-pill span {
+            font-weight: 500;
+            color: var(--primary-dark);
+        }
+
+        .hidden { display: none; }
+
+        @media (max-width: 480px) {
+            .container { padding: 28px 18px; }
+            h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="blobs">
+        <div class="blob"></div>
+        <div class="blob"></div>
+        <div class="blob"></div>
+    </div>
+
+    <div class="container">
+        <!-- Screen 1 -->
+        <div id="screen1" class="screen active">
+            <img src="https://media.tenor.com/qeCBPb-oz5cAAAAm/bubu-crying-bubu-no-no.webp" alt="Sad Bubu" class="bubu-gif">
+            <h1>Hey Arsha… I messed up.</h1>
+            <p>So I built this tiny corner of the internet just for you. I don’t want a dry “sorry” text. You deserve more than that.</p>
+            <button onclick="nextScreen(1)">Okay, show me</button>
+        </div>
+
+        <!-- Screen 2 -->
+        <div id="screen2" class="screen">
+            <h2>You didn’t deserve silence.</h2>
+            <div class="typewriter-container">
+                <span id="typewriter-text"></span><span class="cursor"></span>
+            </div>
+            <button id="btn-screen2" class="hidden" onclick="nextScreen(2)">See the full confession</button>
+        </div>
+
+        <!-- Screen 3 -->
+        <div id="screen3" class="screen">
+            <h2>What really happened</h2>
+            <p>I didn’t just “forget to reply”. I got overwhelmed and disappeared instead of being honest with you.</p>
+            
+            <div id="timeline-box" style="width: 100%; margin-bottom: 18px;">
+                <div class="timeline-card" id="card1">
+                    College work piled up. Deadlines, submissions, everything at once.
+                </div>
+                <div class="timeline-card" id="card2">
+                    At the same time, I was helping with my dad’s business. My brain was cooked.
+                </div>
+                <div class="timeline-card" id="card3">
+                    But even with all that, I should have taken 10 seconds to say “I’m drowning right now, please don’t think I’m ignoring you.” That part is on me.
+                </div>
+            </div>
+
+            <button id="btn-screen3" class="hidden" onclick="nextScreen(3)">Continue</button>
+        </div>
+
+        <!-- Screen 4 -->
+        <div id="screen4" class="screen">
+            <h2>Things I don’t want to lose</h2>
+            <p>Even when I wasn’t texting, you were still in my head.</p>
+            
+            <div class="floating-container">
+                <div class="thought-bubble">Your random messages when something tiny annoys you.</div>
+                <div class="thought-bubble">Your rants about school and life.</div>
+                <div class="thought-bubble">The way you say “okay” when you’re low‑key mad.</div>
+                <div class="thought-bubble">The way talking to you makes everything feel a bit more bearable.</div>
+            </div>
+
+            <p style="margin-top: 6px;">You matter to me more than my overthinking and my exhaustion. I don’t want to mess this up.</p>
+            <button onclick="nextScreen(4)">What I’ll do differently</button>
+        </div>
+
+        <!-- Screen 5 with styled answer text -->
+        <div id="screen5" class="screen">
+            <h2>I am genuinely sorry, Arsha.</h2>
+            <p>It took me 3 hours to put this together, but I’ve been replaying this in my head for much longer.</p>
+            <p>Here’s what I want to change:</p>
+            <p style="text-align:left;">
+                • Reply instead of vanishing.<br>
+                • Tell you when I’m drowning instead of going quiet.<br>
+                • Treat your feelings like they actually matter. Because they do.
+            </p>
+
+            <p>Do you still want me around?</p>
+
+            <div class="choice-buttons">
+                <button class="primary-soft" onclick="selectAnswer('yes')">Yes, obviously.</button>
+                <button class="primary-soft" onclick="selectAnswer('maybe')">I’m still a bit mad.</button>
+                <button class="primary-soft" onclick="selectAnswer('idk')">I don’t know yet.</button>
+            </div>
+
+            <div id="answer-text" class="hidden" style="margin-top: 12px;">
+                <!-- Filled by JS -->
+            </div>
+
+            <button class="secondary" onclick="nextScreen(5)">Go to the last part</button>
+        </div>
+
+        <!-- Screen 6 -->
+        <div id="screen6" class="screen">
+            <h2>One last thing…</h2>
+            <p>This took me 3 hours to code. But I’ve been thinking about you for way more than 48 hours.</p>
+            <p>You deserve someone who doesn’t go quiet on you.</p>
+            <p>I’m sorry I wasn’t that person before… but I want to be now.</p>
+            
+            <button onclick="finalReveal(this)">Okay</button>
+
+            <div id="final-block" class="hidden" style="margin-top: 18px;">
+                <p><span style="font-size:1.3rem;">❤️</span> I’m sorry, Arsha. Really.</p>
+                <p>Give me another shot?</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function nextScreen(currentIndex) {
+            const current = document.getElementById(`screen${currentIndex}`);
+            const next = document.getElementById(`screen${currentIndex + 1}`);
+
+            current.style.opacity = '0';
+            current.style.transform = 'scale(0.95)';
+            
+            setTimeout(() => {
+                current.classList.remove('active');
+                next.classList.add('active');
+
+                if (currentIndex === 1) startTypewriter();
+                if (currentIndex === 2) showTimeline();
+            }, 500);
+        }
+
+        function startTypewriter() {
+            const text =
+                "You didn’t deserve silence. You deserved effort and clarity.\n\n" +
+                "I wasn’t ignoring you because I didn’t care. I was genuinely drowning in college work and helping with my dad’s business at the same time.\n\n" +
+                "But that doesn’t excuse me disappearing. I should have told you I was struggling.";
+            const element = document.getElementById('typewriter-text');
+            const btn = document.getElementById('btn-screen2');
+            let i = 0;
+            element.innerHTML = "";
+
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i) === "\n" ? "<br>" : text.charAt(i);
+                    i++;
+                    setTimeout(type, 28);
+                } else {
+                    document.querySelector('.cursor').style.display = 'none';
+                    btn.classList.remove('hidden');
+                }
+            }
+            type();
+        }
+
+        function showTimeline() {
+            const cards = [
+                document.getElementById('card1'),
+                document.getElementById('card2'),
+                document.getElementById('card3')
+            ];
+            const btn = document.getElementById('btn-screen3');
+
+            setTimeout(() => { cards[0].classList.add('show', 'active'); }, 400);
+            setTimeout(() => { cards[1].classList.add('show', 'active'); }, 1900);
+            setTimeout(() => {
+                cards[2].classList.add('show', 'active');
+                btn.classList.remove('hidden');
+            }, 3400);
+        }
+
+        function selectAnswer(type) {
+            const box = document.getElementById('answer-text');
+            box.classList.remove('hidden');
+
+            if (type === 'yes') {
+                box.innerHTML = `
+                    <div class="answer-pill">
+                        <span>Thank you.</span> I’ll prove it with actions, not just this website.
+                    </div>`;
+            } else if (type === 'maybe') {
+                box.innerHTML = `
+                    <div class="answer-pill">
+                        If you’re still mad, that’s fair. <span>I’ll keep showing up</span> until it actually feels safe again.
+                    </div>`;
+            } else {
+                box.innerHTML = `
+                    <div class="answer-pill">
+                        If you’re not sure yet, that’s okay. <span>Take your time</span> — I just didn’t want to stay silent.
+                    </div>`;
+            }
+        }
+
+        function finalReveal(btn) {
+            const block = document.getElementById('final-block');
+            block.classList.remove('hidden');
+            btn.disabled = true;
+            btn.textContent = 'Thank you for reading';
+            triggerConfetti();
+        }
+
+        function triggerConfetti() {
+            const colors = ['#ff5e89', '#ffcce0', '#ffffff'];
+            for (let i = 0; i < 40; i++) {
+                const conf = document.createElement('div');
+                conf.style.position = 'fixed';
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.top = '-10px';
+                conf.style.width = Math.random() * 8 + 4 + 'px';
+                conf.style.height = Math.random() * 8 + 4 + 'px';
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.transition = 'top 2.8s ease-out, transform 2.8s linear';
+                conf.style.borderRadius = '50%';
+                conf.style.zIndex = '999';
+                document.body.appendChild(conf);
+
+                setTimeout(() => {
+                    conf.style.top = '105vh';
+                    conf.style.transform = `rotate(${Math.random() * 360}deg)`;
+                }, 10);
+
+                setTimeout(() => conf.remove(), 3200);
+            }
+        }
+    </script>
+</body>
+</html>
